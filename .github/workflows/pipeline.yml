@@ -56,9 +56,6 @@ jobs:
             ${{ env.BACK_IMAGE }}:${{ github.ref_name }}
             ${{ env.BACK_IMAGE }}:latest
 
-#      - name: Docker back build check
-#        run: docker build -t portfolio-back:ci .
-
   # -----------------------------------------
   # JOB 2 : Frontend (Angular)
   # -----------------------------------------
@@ -89,25 +86,25 @@ jobs:
       - name: Build Angular
         run: npm run build
 
-#      - name: Docker front build check
-#        run: docker build -t portfolio-front:ci .
+      - name: Connexion à GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build et push image Front sur GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: ./portfolio-front
+          file: ./portfolio-front/Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.FRONT_IMAGE }}:${{ github.ref_name }}
+            ${{ env.FRONT_IMAGE }}:latest
 
   # -----------------------------------------
-  # JOB 3 : docker-compose.yaml validation
-  # -----------------------------------------
-  #compose-check:
-  #  name: docker-compose.yaml validation
-  #  runs-on: ubuntu-latest
-  #  needs: [backend-ci, frontend-ci]
-
-  #  steps:
-  #    - name: Get the code
-  #      uses: actions/checkout@v7
-
-  #    - name: compose syntax checking
-  #      run: docker compose config -q
-
-   # -----------------------------------------
   # 3. DÉPLOIEMENT PROD SUR ORACLE CLOUD (main)
   # -----------------------------------------
   deploy-oracle-prod:
