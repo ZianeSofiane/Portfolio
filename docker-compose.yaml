@@ -6,38 +6,57 @@ services:
     environment:
       POSTGRES_DB: portfolio_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ton_mot_de_passe_securise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d portfolio_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   backend:
-    build:
-      context: ./portfolio-back
-      dockerfile: Dockerfile
-    container_name: backend_portfolio
-    restart: always
+    image: ghcr.io/zianesofiane/portfolio-back:main
+    container_name: portfolio-back
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/portfolio_db
       - SPRING_DATASOURCE_USERNAME=postgres
-      - SPRING_DATASOURCE_PASSWORD=ton_mot_de_passe_securise
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
     depends_on:
-      - postgres
+      postgres:
+         condition: service_healthy
 
   frontend:
-    build:
-      context: ./portfolio-front
-      dockerfile: Dockerfile
-    container_name: frontend_portfolio
-    restart: always
-    ports:
-      - "80:80"
+    image: ghcr.io/zianesofiane/portfolio-front:main
+    container_name: portfolio-front
+    restart: unless-stopped
     depends_on:
       - backend
 
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:
