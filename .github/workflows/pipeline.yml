@@ -47,13 +47,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Sanitize Docker tag
+        id: docker_tag
+        run: |
+          SAFE_TAG=$(echo "${{ github.ref_name }}" | tr '/' '-')
+          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT
+
       - name: Build (et push GHCR sur push) du backend
         uses: docker/build-push-action@v7
         with:
           context: ./portfolio-back
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ${{ env.BACK_IMAGE }}:${{ github.ref_name }}
+            ${{ env.BACK_IMAGE }}:${{ steps.docker_tag.outputs.tag }}
             ${{ env.BACK_IMAGE }}:latest
 
   # -----------------------------------------
@@ -94,6 +100,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Sanitize Docker tag
+        id: docker_tag
+        run: |
+          SAFE_TAG=$(echo "${{ github.ref_name }}" | tr '/' '-')
+          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT
+
       - name: Build et push image Front sur GHCR
         uses: docker/build-push-action@v7
         with:
@@ -101,7 +113,7 @@ jobs:
           file: ./portfolio-front/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ${{ env.FRONT_IMAGE }}:${{ github.ref_name }}
+            ${{ env.FRONT_IMAGE }}:${{ steps.docker_tag.outputs.tag }}
             ${{ env.FRONT_IMAGE }}:latest
 
   # -----------------------------------------
