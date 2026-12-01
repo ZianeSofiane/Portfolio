@@ -98,11 +98,11 @@ describe('Resume', () => {
       featured: true,
       projectSkills: [{
         id: 1,
-        skill: { id: 1, name: 'Java', category: 'Backend' },
+        skill: { id: 1, name: 'Java', category: 'Backend', position: 1 },
         version: '25',
       }, {
         id: 2,
-        skill: { id: 2, name: 'Docker', category: 'DevOps' },
+        skill: { id: 2, name: 'Docker', category: 'DevOps', position: 1 },
         version: '',
       }],
     }]);
