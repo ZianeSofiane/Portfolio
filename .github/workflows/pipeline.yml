@@ -51,7 +51,7 @@ jobs:
         id: docker_tag
         run: |
           SAFE_TAG=$(echo "${{ github.ref_name }}" | tr '/' '-')
-          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT
+          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Build (et push GHCR sur push) du backend
         uses: docker/build-push-action@v7
@@ -104,7 +104,7 @@ jobs:
         id: docker_tag
         run: |
           SAFE_TAG=$(echo "${{ github.ref_name }}" | tr '/' '-')
-          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT
+          echo "tag=${SAFE_TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Build et push image Front sur GHCR
         uses: docker/build-push-action@v7
