@@ -1,6 +1,7 @@
 import { Component, inject, computed } from '@angular/core';
 import { SkillService } from '../../services/skill.service';
 import { TranslationService } from '../../services/translation.service';
+import { Skill } from '../../models/skill.model';
 
 @Component({
   selector: 'app-skill-list',
@@ -12,18 +13,27 @@ export class SkillList {
   protected readonly i18n = inject(TranslationService);
 
   backEndSkills = computed(() =>
-    this.skillService.skills().filter((skill) => ['Backend', 'Database'].includes(skill.category)),
+    this.sortByPosition(
+      this.skillService.skills().filter((skill) => ['Backend', 'Database'].includes(skill.category)),
+    ),
   );
 
   frontEndSkills = computed(() =>
-    this.skillService.skills().filter((skill) => skill.category == 'Frontend'),
+    this.sortByPosition(this.skillService.skills().filter((skill) => skill.category == 'Frontend')),
   );
 
   devOpsSkills = computed(() =>
-    this.skillService.skills().filter((skill) => skill.category == 'DevOps'),
+    this.sortByPosition(this.skillService.skills().filter((skill) => skill.category == 'DevOps')),
   );
 
   dataSkills = computed(() =>
-    this.skillService.skills().filter((skill) => skill.category == 'Data'),
+    this.sortByPosition(this.skillService.skills().filter((skill) => skill.category == 'Data')),
   );
+
+  private sortByPosition(skills: Skill[]): Skill[] {
+    return skills.sort(
+      (first, second) =>
+        (first.position ?? Number.MAX_SAFE_INTEGER) - (second.position ?? Number.MAX_SAFE_INTEGER),
+    );
+  }
 }

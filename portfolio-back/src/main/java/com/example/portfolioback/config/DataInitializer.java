@@ -30,28 +30,28 @@ public class DataInitializer {
 
     private void initSkillsData(ProjectRepository projectRepository, ProjectSkillRepository projectSkillRepository, SkillRepository skillRepository,
                                 TranslationService translationService){
-        Skill java = createOrUpdateSkill(skillRepository, "Java", "Backend");
-        Skill springBoot = createOrUpdateSkill(skillRepository, "Spring Boot", "Backend");
-        Skill angular = createOrUpdateSkill(skillRepository, "Angular", "Frontend");
-        Skill tailwind = createOrUpdateSkill(skillRepository, "Tailwind CSS", "Frontend");
-        createOrUpdateSkill(skillRepository, "PrimeNg", "Frontend");
-        createOrUpdateSkill(skillRepository, "Jira", "DevOps");
-        createOrUpdateSkill(skillRepository, "Azure", "DevOps");
-        createOrUpdateSkill(skillRepository, "Gitlab", "DevOps");
-        createOrUpdateSkill(skillRepository, "Jenkins", "DevOps");
-        createOrUpdateSkill(skillRepository, "SonarQube", "DevOps");
-        createOrUpdateSkill(skillRepository, "PL/SQL", "Backend");
-        createOrUpdateSkill(skillRepository, "PostgreSQL", "Database");
-        createOrUpdateSkill(skillRepository, "H2 Database", "Database");
-        createOrUpdateSkill(skillRepository, "PowerQuery", "Data");
-        createOrUpdateSkill(skillRepository, "PowerBI", "Data");
-        Skill docker = createOrUpdateSkill(skillRepository, "Docker", "DevOps");
-        Skill oracleCloud = createOrUpdateSkill(skillRepository, "Oracle Cloud", "DevOps");
-        createOrUpdateSkill(skillRepository, "Git", "DevOps");
-        createOrUpdateSkill(skillRepository, "Github", "DevOps");
-        Skill githubCopilot = createOrUpdateSkill(skillRepository, "GitHub Copilot", "DevOps");
-        createOrUpdateSkill(skillRepository, "Typescript", "Frontend");
-        Skill flutter = createOrUpdateSkill(skillRepository, "Flutter", "Frontend");
+        Skill java = createOrUpdateSkill(skillRepository, "Java", "Backend", 1);
+        Skill springBoot = createOrUpdateSkill(skillRepository, "Spring Boot", "Backend", 2);
+        Skill angular = createOrUpdateSkill(skillRepository, "Angular", "Frontend", 1);
+        Skill tailwind = createOrUpdateSkill(skillRepository, "Tailwind CSS", "Frontend", 4);
+        createOrUpdateSkill(skillRepository, "PrimeNg", "Frontend", 3);
+        createOrUpdateSkill(skillRepository, "Jira", "DevOps", 1);
+        createOrUpdateSkill(skillRepository, "Azure", "DevOps", 5);
+        createOrUpdateSkill(skillRepository, "Gitlab", "DevOps", 2);
+        createOrUpdateSkill(skillRepository, "Jenkins", "DevOps", 3);
+        createOrUpdateSkill(skillRepository, "SonarQube", "DevOps", 4);
+        createOrUpdateSkill(skillRepository, "PL/SQL", "Backend", 4);
+        createOrUpdateSkill(skillRepository, "PostgreSQL", "Database", 3);
+        createOrUpdateSkill(skillRepository, "H2 Database", "Database", 5);
+        createOrUpdateSkill(skillRepository, "PowerQuery", "Data", 1);
+        createOrUpdateSkill(skillRepository, "PowerBI", "Data", 2);
+        Skill docker = createOrUpdateSkill(skillRepository, "Docker", "DevOps", 6);
+        Skill oracleCloud = createOrUpdateSkill(skillRepository, "Oracle Cloud", "DevOps", 9);
+        createOrUpdateSkill(skillRepository, "Git", "DevOps", 10);
+        createOrUpdateSkill(skillRepository, "Github", "DevOps", 7);
+        Skill githubCopilot = createOrUpdateSkill(skillRepository, "GitHub Copilot", "DevOps", 8);
+        createOrUpdateSkill(skillRepository, "Typescript", "Frontend", 2);
+        Skill flutter = createOrUpdateSkill(skillRepository, "Flutter", "Frontend", 5);
         Skill html = createOrUpdateSkill(skillRepository, "Html", null);
         Skill css = createOrUpdateSkill(skillRepository, "Css", null);
         Skill javascript = createOrUpdateSkill(skillRepository, "Javascript", null);
@@ -136,9 +136,14 @@ public class DataInitializer {
     }
 
     private Skill createOrUpdateSkill(SkillRepository skillRepository, String name, String category) {
+        return createOrUpdateSkill(skillRepository, name, category, null);
+    }
+
+    private Skill createOrUpdateSkill(SkillRepository skillRepository, String name, String category, Integer position) {
         Skill skill = skillRepository.findByName(name).orElseGet(Skill::new);
         skill.setName(name);
         skill.setCategory(category);
+        skill.setPosition(position);
         return skillRepository.save(skill);
     }
 
